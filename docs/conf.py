@@ -1,0 +1,9 @@
+project = "hostsfh"
+author = "Xianzhe Tang"
+copyright = "2026, Xianzhe Tang"
+release = "0.1.0a0"
+extensions = ["myst_parser", "sphinx.ext.autodoc", "sphinx.ext.napoleon"]
+myst_enable_extensions = ["dollarmath"]
+source_suffix = {".md": "markdown"}
+html_theme = "sphinx_rtd_theme"
+exclude_patterns = ["_build"]
