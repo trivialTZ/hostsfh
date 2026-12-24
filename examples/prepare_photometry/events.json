@@ -1,0 +1,5 @@
+{
+  "delay_edges_gyr": [0.04, 0.1, 0.5, 1, 3, 6, 13],
+  "dtds": [{"preset": "maoz-graur-2017"}],
+  "conditioning": "event"
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1676 560" width="838" height="280" role="img" aria-label="Two ways in: photometry is fitted by hostsfh, or a history from another code is read. The history times a supernova law gives the delay times."><style>
+    .box{fill:#f6f8fa;stroke:#d1d9e0;stroke-width:2}
+    .fit{stroke:#2563EB} .core{stroke:#2563EB;stroke-width:4} .law{stroke:#8B5CF6}
+    .out{stroke:#D97706;stroke-width:4}
+    text{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;fill:#59636e;font-size:24px}
+    .head{font-size:30px;font-weight:700;fill:#1f2328}
+    .code{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;font-size:22px;fill:#1f2328}
+    .arrow{fill:none;stroke:#59636e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}</style><rect class="box plain" x="4" y="40" width="306" height="150" rx="16"/><text class="head" x="30" y="88">Photometry</text><text class="note" x="30" y="126">of the whole galaxy,</text><text class="note" x="30" y="159">or inside and outside</text>
+<rect class="box fit" x="384" y="40" width="390" height="150" rx="16"/><text class="head" x="410" y="88">Fit the history</text><text class="code" x="410" y="126">hostsfh prepare</text><text class="code" x="410" y="159">hostsfh fit · export</text>
+<rect class="box plain" x="4" y="360" width="306" height="150" rx="16"/><text class="head" x="30" y="408">Another code</text><text class="note" x="30" y="446">BAGPIPES, Prospector,</text><text class="note" x="30" y="479">or a table</text>
+<rect class="box fit" x="384" y="360" width="390" height="150" rx="16"/><text class="head" x="410" y="408">Read the history</text><text class="code" x="410" y="446">hostsfh.importers</text><text class="note" x="410" y="479">units and mass checked</text>
+<rect class="box core" x="868" y="182" width="330" height="186" rx="16"/><text class="head" x="894" y="230">Star formation</text><text class="note" x="894" y="268">every posterior draw,</text><text class="note" x="894" y="301">every zone</text><text class="code" x="894" y="334">SFHPosterior</text>
+<rect class="box law" x="868" y="430" width="330" height="112" rx="16"/><text class="head" x="894" y="478">× supernova law</text><text class="note" x="894" y="516">published or your own</text>
+<rect class="box out" x="1298" y="166" width="374" height="218" rx="16"/><text class="head" x="1324" y="214">Delay times</text><text class="note" x="1324" y="252">median and 16–84%</text><text class="note" x="1324" y="285">share below 0.5 Gyr</text><text class="note" x="1324" y="318">supernovae per year</text><text class="note" x="1324" y="351">share of each zone</text>
+<path class="arrow" d="M310 115L379 115"/><path class="arrow" d="M367 106L380 115L367 124"/>
+<path class="arrow" d="M310 435L379 435"/><path class="arrow" d="M367 426L380 435L367 444"/>
+<path class="arrow" d="M774 115L821 115L821 246L863 246"/><path class="arrow" d="M851 237L864 246L851 255"/>
+<path class="arrow" d="M774 435L821 435L821 306L863 306"/><path class="arrow" d="M851 297L864 306L851 315"/>
+<path class="arrow" d="M1198 275L1293 275"/><path class="arrow" d="M1281 266L1294 275L1281 284"/>
+<path class="arrow" d="M1198 486H1248V275"/></svg>

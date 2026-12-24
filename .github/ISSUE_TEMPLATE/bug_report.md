@@ -1,20 +1,17 @@
 ---
 name: Bug report
-about: Report a reproducible numerical, input-format or software problem
+about: Something fails, or a number looks wrong
 ---
 
-## What happened and what was expected?
+**What I ran**
+The command or a few lines of Python. Please use made-up or public data, no passwords or private files.
 
-## Small reproducible example
+**What I got**
+The whole message, or the number. For commands add `--debug` to see more.
 
-Use synthetic or public inputs with explicit units. Do not attach credentials
-or full posterior archives.
+**What I expected**
 
-## Environment and scope
-
-- hostsfh / Python / NumPy / SciPy versions:
-- Optional JAX / Nautilus / GPU model and driver:
-- Family, seed, numerical budget and stop reason, if relevant:
-- Input/held ordering and measurement conditions, if relevant:
-
-## Error or unexpected output
+**Versions**
+The output of `hostsfh --version` and `python --version`, and the operating system.
+For `hostsfh fit` and `export` also the versions of jax and nautilus-sampler (`pip list`), and
+whether they ran on a CPU or a GPU.

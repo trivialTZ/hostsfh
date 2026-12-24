@@ -1,57 +1,21 @@
-# Reading results and quality
+# Tables of many hosts
 
-```python
-from hostsfh.results import CohortResults
-
-results = CohortResults.open("cohort-summary")
-print(results.overview())
-all_runs = results.runs
-all_families = results.families
-held_rows = results.table("HELD")
-```
+`hostsfh inspect` and `hostsfh compare` read summary tables that **you** write for a sample of fits, one
+row per host, family and seed. Nothing in the package writes these tables for you. `hostsfh inspect --help` and
+`hostsfh compare --help` list every column.
 
 ```bash
-hostsfh inspect cohort-summary
-hostsfh compare --old old-summary --new corrected-summary \
-  --manifest selected-hosts.json --out paired-comparison
+hostsfh inspect my-sample
+hostsfh compare --old sample-v1 --new sample-v2 --manifest hosts.json --out comparison
 ```
 
-The reader accepts a compact CSV/JSON cohort format: `SUMMARY.json`,
-`RUNS.csv` and `FAMILIES.csv`. `RUNS.csv`
-retains one original host/family/seed per row. `FAMILIES.csv` retains each
-host/family assessment. The reader reports the snapshot it read, does not
-open remote paths, and does not contact a scheduler. It keeps unknown columns
-so measurement evidence and survey-specific annotations remain available.
+`inspect` counts products, targets reached and quality labels, and drops no row. A count is `null` when
+the table lacks its column.
 
-## Independent quality dimensions
+`compare` joins two versions of the same sample by host, family and seed, and writes the differences.
+Scores of held-out bands are compared only when the bands, their order, their units and their measured
+values are the same. If a delay-time distribution changed between the versions, both values are kept, the
+difference is left empty and the reason is written down. Missing results stay missing; they do not become zero.
 
-| Dimension | Readout | What it does not establish |
-|---|---|---|
-| Product availability | `products_valid`, completion/stop fields | Convergence or physical correctness |
-| Numerical targets | ESS, budget stop, `numerical_targets_met` | Clean photometry or a complete SFH family |
-| Replication | two-seed flags, `family_quality` | Calibrated posterior coverage |
-| Measurement conditions | contamination, PS1 quality, foreground and aperture notes | A numeric pass does not clear these warnings |
-| Prediction | held order, conditional score, residuals | Empty blocks are not validation |
-
-Existing family labels include `conditional_use`, `seed_inconsistent`,
-`numerical_target_unmet`, and unavailable/pending states. The package does not
-choose a preferred family, pool seeds, or drop problematic objects. Downstream
-work must state how these conditions enter its inference or sensitivity study.
-
-## Old/new comparisons
-
-The comparer joins original catalog index, host ID, family and seed. Its
-manifest declares `hosts` (each with `catalog_index`, `source_id`, and
-`cases` keyed by family), `families`, `seeds`, and `target_revision`.
-Each input table directory contains `PHYSICAL.csv`, `EVENT_FUNCTIONALS.csv`,
-`HELD.csv`, and `HELD_COVARIANCE.csv` in the existing exporter format.
-
-Held scores are compared only for identical ordering, flux units and observed
-values. A repeated block score on five band rows is still one score. Missing
-new products remain missing, not a zero change. DTD changes are reported as
-incompatible rather than mixed into an apparent gain. Measurement conditions
-are carried alongside the numerical labels.
-
-Smaller SFH intervals alone are not evidence of improvement. Examine paired
-held predictions and scientific downstream quantities, retaining family/seed
-structure and the measurement assumptions.
+A smaller error bar is not an improvement. Compare the predictions of held-out bands, and the numbers
+you need in the end.

@@ -1,41 +1,55 @@
 # Python API
 
-## Core
+## Histories and delay times
 
-```{automodule} hostsfh.sfh
-:members:
+```{eval-rst}
+.. automodule:: hostsfh.sfh
+   :members:
+
+.. automodule:: hostsfh.events
+   :members: convolve, EventKernels, marginalize_dtd, MarginalKernel, cell_delay_integrals
+
+.. automodule:: hostsfh.dtds
+   :members:
+
+.. automodule:: hostsfh.importers
+   :members:
+
+.. automodule:: hostsfh.io
+   :members:
 ```
 
-```{automodule} hostsfh.events
-:members: PowerLawDTD, EventKernels, convolve, history_kernels
+## Posterior and likelihood tools
+
+```{eval-rst}
+.. automodule:: hostsfh.posterior
+   :members:
+
+.. automodule:: hostsfh.likelihood
+   :members:
 ```
 
-```{automodule} hostsfh.likelihood
-:members: GaussianMeasurement, gaussian_logpdf
+## Synthetic data
+
+```{eval-rst}
+.. automodule:: hostsfh.demo
+   :members:
+
+.. automodule:: hostsfh.synthetic
+   :members:
 ```
 
-```{automodule} hostsfh.posterior
-:members:
+## Fitting
+
+Importing the JAX modules switches JAX to 64-bit floats for the whole Python process.
+
+```{eval-rst}
+.. automodule:: hostsfh.inference
+   :members:
+
+.. automodule:: hostsfh.backends.jax.science_model
+   :members:
+
+.. automodule:: hostsfh.backends.jax.array_bundle
+   :members:
 ```
-
-```{automodule} hostsfh.results
-:members:
-```
-
-```{automodule} hostsfh.io
-:members:
-```
-
-## Research backend
-
-`hostsfh.backends.jax.science_model` supplies `physical_from_theta`,
-`evaluate_theta`, `evaluate_cube`, and `loglike_cube`. Import this module only
-after installing JAX and enabling the required FP64 configuration.
-`array_bundle.load_tree` reads the numeric prepared context without pickle.
-
-The optional entry points are
-`hostsfh.inference.sampling.main(argv=None)` and
-`hostsfh.inference.export.main(argv=None)`. Their help is available without
-JAX. Low-level context dictionaries and inference internals remain experimental
-in this alpha; the documented SFH/event and compact-reader interfaces are the
-initial public API.

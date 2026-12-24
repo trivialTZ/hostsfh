@@ -1,0 +1,13 @@
+{
+ "note": "SYNTHETIC galaxy written by make_synthetic.py; not an observation",
+ "family": "delayed",
+ "parameters": {
+  "delayed:age": 7.0,
+  "delayed:massformed": 10.6,
+  "delayed:metallicity": 0.8,
+  "delayed:tau": 2.0,
+  "dust:Av": 0.5
+ },
+ "mass_weighted_age_gyr": 3.8560858841519123,
+ "log10_surviving_mass": 10.314319465356174
+}

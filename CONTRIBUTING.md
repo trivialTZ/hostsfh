@@ -1,34 +1,38 @@
 # Contributing
 
-Contributions should make a scientific operation easier to use or better
-specified. Start with a small reproducible example and state the expected
-quantity, units and data scope.
+Bug reports with a small example are the most useful contribution. Use synthetic or public data, and
+write the units.
 
 ```bash
-python -m pip install -e '.[dev]'
-python -m unittest discover -s tests -v
+git clone https://github.com/trivialTZ/hostsfh
+cd hostsfh
+python -m pip install -e '.[inference,plots,dev]'
+python -m unittest discover -s tests                      # about half a minute
+HOSTSFH_SLOW_TESTS=1 python -m unittest tests.test_sampling     # real sampler, about four minutes
+ruff check .
 ```
 
-Core tests use small, labelled synthetic inputs and run without network or
-GPU access. Inference tests use an explicit fake sampler to check accounting
-and checkpoint behavior; they are not evidence of posterior convergence.
-JAX-specific numerical checks skip when JAX is absent and must be reported
-separately from passing tests.
+Tests run offline. Those that need JAX or BAGPIPES are skipped when it is not installed.
 
-Preserve original IDs, weighted rows, parameter/covariance order, negative
-fluxes and quality conditions. A new survey adapter should document actual
-passbands, redshift frame, corrections, aperture response and missing data.
-Never use SN residuals to tune a held-out host or silently select its SFH family.
+## Where things are
 
-For backend changes, compare the same physical points against the reference
-implementation. For product changes, test an analytic case and the relevant
-covariance/support identity. Keep tests proportional to the actual change.
+| Module | Content |
+|---|---|
+| `sfh`, `events`, `dtds` | Histories, the integral, delay-time distributions |
+| `importers`, `io` | Other codes, files |
+| `posterior`, `likelihood` | Weighted statistics, correlated photometry |
+| `prepare` | Input of a fit from photometry, with BAGPIPES |
+| `backends/jax` | The model and its likelihood in JAX |
+| `inference` | Sampler and export |
+| `_numpy_model` | The same model written a second time in NumPy, to test the JAX version |
+| `synthetic`, `demo` | SYNTHETIC inputs for tests and tutorials |
+| `results`, `comparison` | Summary tables of many hosts |
 
-Report timing as setup/compilation, sampling, export and total wall time.
-Do not add overlapping timers. Preserve failed/unfinished cases in summaries.
-Record source versions, settings and outcomes; repeated file hashing is not
-part of the routine development workflow.
+## Rules
 
-Please do not attach private spectra, credentials, full survey archives or
-large posterior banks to issues. Use the minimal public or synthetic example
-needed to reproduce the problem.
+- A bug fix comes with a test that fails without it.
+- A change of the JAX model is checked against `_numpy_model`, a change of `prepare` against BAGPIPES.
+- Units are part of every name or docstring. Negative fluxes are kept. Nothing is dropped silently.
+- A number in the documentation can be repeated with a script in the repository, or its source is
+  cited.
+- The pictures are made by `examples/*.py` and `assets/make_*.py`; do not edit them by hand.
