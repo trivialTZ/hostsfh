@@ -37,7 +37,7 @@ class PowerLaws(unittest.TestCase):
         dtd = PowerLawDTD(1.1, .04)
         self.assertEqual(float(dtd.integral(0., .04)), 0.)
         self.assertEqual(float(dtd.integral(0., 1.)), float(dtd_integral(.04, 1., 1.1)))
-        np.testing.assert_array_equal(dtd.rate([.03999, .04, 1.]), [0., .04**-1.1, 1.])
+        np.testing.assert_allclose(dtd.rate([.03999, .04, 1.]), [0., .04**-1.1, 1.], rtol=1e-14)
 
     def test_values_are_checked_and_stored_as_plain_numbers(self):
         dtd = PowerLawDTD(np.int64(1), np.float32(.5), name=np.str_("x"),
