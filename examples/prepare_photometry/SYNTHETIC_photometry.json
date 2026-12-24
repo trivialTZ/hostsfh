@@ -1,0 +1,69 @@
+{
+ "note": "SYNTHETIC galaxy written by make_synthetic.py; not an observation",
+ "host": "SYNTHETIC galaxy",
+ "redshift": 0.05,
+ "ebv_mw": 0.04,
+ "systematic_fraction": 0.02,
+ "bands": [
+  {
+   "band": "nuv",
+   "filter_file": "filters/SYNTHETIC_nuv.dat",
+   "flux_ujy": 167.35,
+   "error": 3.35
+  },
+  {
+   "band": "u",
+   "filter_file": "filters/SYNTHETIC_u.dat",
+   "flux_ujy": 371.15,
+   "error": 7.36
+  },
+  {
+   "band": "g",
+   "filter_file": "filters/SYNTHETIC_g.dat",
+   "flux_ujy": 934.22,
+   "error": 18.83
+  },
+  {
+   "band": "r",
+   "filter_file": "filters/SYNTHETIC_r.dat",
+   "flux_ujy": 1564.28,
+   "error": 32.09
+  },
+  {
+   "band": "i",
+   "filter_file": "filters/SYNTHETIC_i.dat",
+   "flux_ujy": 2196.77,
+   "error": 44.51
+  },
+  {
+   "band": "z",
+   "filter_file": "filters/SYNTHETIC_z.dat",
+   "flux_ujy": 2631.9,
+   "error": 54.16
+  },
+  {
+   "band": "J",
+   "filter_file": "filters/SYNTHETIC_J.dat",
+   "flux_ujy": 3646.36,
+   "error": 72.8
+  },
+  {
+   "band": "H",
+   "filter_file": "filters/SYNTHETIC_H.dat",
+   "flux_ujy": 4596.38,
+   "error": 88.57
+  },
+  {
+   "band": "K",
+   "filter_file": "filters/SYNTHETIC_K.dat",
+   "flux_ujy": 4083.32,
+   "error": 82.82
+  },
+  {
+   "band": "W1",
+   "filter_file": "filters/SYNTHETIC_W1.dat",
+   "flux_ujy": 2492.85,
+   "error": 50.75
+  }
+ ]
+}

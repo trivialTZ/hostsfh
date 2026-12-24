@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "41 9 * * 1"      # weekly: NumPy and SciPy are not pinned
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    name: core, Python ${{ matrix.python }}${{ matrix.oldest && ', oldest NumPy and SciPy' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.11"
+            oldest: true
+          - python: "3.12"
+          - python: "3.14"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install '.[dev]'
+      - if: matrix.oldest
+        run: python -m pip install 'numpy==1.26.*' 'scipy==1.11.*'
+      - run: python -m unittest discover -s tests
+      - run: python examples/published_checks.py
+
+  fitter:
+    name: fitter on a CPU
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install '.[inference,dev]'
+      - run: python -m unittest discover -s tests
+        env:
+          HOSTSFH_SLOW_TESTS: "1"      # real sampler, worker processes, time limits, Ctrl-C
+
+  package:
+    name: package, lint and the quick start
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install build twine ruff
+      - run: ruff check .
+      - run: python -m build && twine check --strict dist/*
+      - run: python -m pip install dist/*.whl
+      - name: The commands of the README, in an empty folder
+        working-directory: ${{ runner.temp }}
+        run: |
+          hostsfh demo --out demo
+          hostsfh events demo/SYNTHETIC_passive_sfh.npz --config demo/events.json --out delays
+          for name in events prepare fit export inspect compare; do hostsfh $name --help > /dev/null; done

@@ -1,6 +1,5 @@
-include README.md CHANGELOG.md CONTRIBUTING.md CITATION.md CITATION.cff LICENSE
+include README.md CHANGELOG.md CONTRIBUTING.md CITATION.cff LICENSE
 recursive-include docs *.md *.py
-recursive-include examples *.py
-recursive-include release *.md
+recursive-include examples *.py *.json *.dat
 recursive-include tests *.py
-recursive-include .github *.yml *.md
+recursive-include validation *.py *.json *.csv

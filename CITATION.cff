@@ -1,13 +1,15 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using these metadata, and also cite the stellar-population library, sampler and survey data you used."
+message: "If you use this software, please cite it, together with the delay-time distribution and the stellar models you used."
 type: software
-title: "hostsfh: Host-galaxy star-formation histories and SN Ia delay distributions"
-version: "0.1.0a0"
+title: "hostsfh: host-galaxy star-formation histories and the delay times of Type Ia supernovae"
+version: "0.2.0"
+date-released: "2026-12-24"
 license: BSD-3-Clause
 authors:
   - family-names: "Tang"
     given-names: "Xianzhe"
 repository-code: "https://github.com/trivialTZ/hostsfh"
+url: "https://trivialtz.github.io/hostsfh/"
 keywords:
   - astronomy
   - supernovae

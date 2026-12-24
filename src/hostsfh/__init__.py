@@ -1,8 +1,14 @@
-"""Portable host SFH and SN Ia event products; optional inference imports lazily."""
+"""Star-formation histories of supernova hosts and Type Ia delay distributions.
 
-__version__ = "0.1.0a0"
+The names below need only NumPy and SciPy. The SED fitter in
+``hostsfh.inference`` and ``hostsfh.backends`` is optional and is imported only on use.
+"""
 
-from .events import EventKernels, PowerLawDTD, convolve
-from .sfh import SFHPosterior
+__version__ = "0.2.0"
 
-__all__ = ["SFHPosterior", "PowerLawDTD", "EventKernels", "convolve", "__version__"]
+from .dtds import PowerLawDTD, TabulatedDTD, dtd_from_dict, preset, presets
+from .events import EventKernels, convolve, marginalize_dtd
+from .sfh import SFHPosterior, universe_age_gyr
+
+__all__ = ["SFHPosterior", "universe_age_gyr", "PowerLawDTD", "TabulatedDTD", "preset", "presets",
+           "dtd_from_dict", "EventKernels", "convolve", "marginalize_dtd", "__version__"]
